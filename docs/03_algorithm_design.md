@@ -28,3 +28,24 @@ DFS + Backtracking
 ## 3.7 输出
 
 生成符合要求的 schedule.csv。
+
+## 4. 程序接口设计
+
+程序采用命令行方式运行：
+
+scheduler <input_directory> <output_file>
+
+参数说明：
+
+1. input_directory：输入数据目录。
+2. output_file：排课结果输出路径。
+
+## 5. 输出格式
+
+程序输出 schedule.csv。
+
+暂定字段：
+
+course_id,slot_id,room_id
+
+最终格式以老师提供的验收要求为准。
