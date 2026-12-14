@@ -1,0 +1,9 @@
+course_id,slot_id,room_id
+C01,T1,R1
+C02,T2,R1
+C03,T2,R2
+C04,T3,R3
+C05,T1,R2
+C06,T2,R3
+C07,T3,R2
+C08,T1,R3

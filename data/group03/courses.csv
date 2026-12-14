@@ -1,0 +1,9 @@
+course_id,course_name,teacher_id,class_id
+C01,算法基础,P1,G1
+C02,数据结构,P2,G3
+C03,离散数学,P2,G2
+C04,程序设计,P3,G4
+C05,计算机导论,P3,G1
+C06,数据库基础,P1,G3
+C07,软件工程,P1,G2
+C08,操作系统,P2,G4
