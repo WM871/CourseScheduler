@@ -1,6 +1,7 @@
 #include "csv_reader.h"
 
 #include <cctype>
+#include <filesystem>
 #include <fstream>
 #include <stdexcept>
 #include <string>
@@ -133,7 +134,7 @@ std::vector<std::string> parseCsvLine(
 
 //读取 CSV 文件并检查表头
 std::vector<CsvRow> readCsv(
-    const std::string& filePath,
+    const std::filesystem::path& filePath,
     const std::vector<std::string>& expectedHeader
 ) {
 
@@ -142,7 +143,7 @@ std::vector<CsvRow> readCsv(
     if (!fin.is_open()) {
 
         throw std::runtime_error(
-            "Cannot open file: " + filePath
+            "Cannot open file: " + filePath.u8string()
         );
     }
 
@@ -151,7 +152,7 @@ std::vector<CsvRow> readCsv(
     if (!std::getline(fin, line)) {
 
         throw std::runtime_error(
-            "Empty CSV file: " + filePath
+            "Empty CSV file: " + filePath.u8string()
         );
     }
 
@@ -170,7 +171,7 @@ std::vector<CsvRow> readCsv(
     if (actualHeader != expectedHeader) {
 
         throw std::runtime_error(
-            "CSV header mismatch: " + filePath
+            "CSV header mismatch: " + filePath.u8string()
         );
     }
 
@@ -195,7 +196,7 @@ std::vector<CsvRow> readCsv(
         } catch (const std::exception& e) {
 
             throw std::runtime_error(
-                filePath + ":" +
+                filePath.u8string() + ":" +
                 std::to_string(lineNumber) +
                 ": " + e.what()
             );
@@ -204,7 +205,7 @@ std::vector<CsvRow> readCsv(
         if (row.size() != expectedHeader.size()) {
 
             throw std::runtime_error(
-                filePath + ":" +
+                filePath.u8string() + ":" +
                 std::to_string(lineNumber) +
                 ": incorrect field count"
             );
@@ -214,4 +215,15 @@ std::vector<CsvRow> readCsv(
     }
 
     return rows;
+}
+
+
+std::vector<CsvRow> readCsv(
+    const std::string& filePath,
+    const std::vector<std::string>& expectedHeader
+) {
+    return readCsv(
+        std::filesystem::u8path(filePath),
+        expectedHeader
+    );
 }
