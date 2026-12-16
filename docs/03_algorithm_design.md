@@ -42,10 +42,9 @@ scheduler <input_directory> <output_file>
 
 ## 5. 输出格式
 
-程序输出 schedule.csv。
+程序输出 schedule.csv：
 
-暂定字段：
+- 有解：第一行严格为 `course_id,slot_id,room_id`，每项教学任务一行，按 `course_id` 升序排列，无额外列。
+- 无解：文件严格只写一行 `NO SOLUTION`，不写表头、引号或其他内容。
 
-course_id,slot_id,room_id
-
-最终格式以老师提供的验收要求为准。
+实现由 `output_writer` 模块负责，求解器只返回求解状态与内部 `Schedule`。
