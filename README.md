@@ -281,16 +281,6 @@ Five CSV Input Files
 - [x] 三种搜索模式测试
 - [x] 六组真实输入数据求解
 
-### Final Verification
-
-- [ ] 最终完整测试回归
-- [ ] 算法对比实验与结果分析
-- [ ] Word 项目报告整合
-- [ ] README 和运行说明最终审查
-- [ ] 最终 ZIP 打包与提交
-
----
-
 ## 7. Build
 
 ### Requirements
@@ -571,30 +561,6 @@ Git branches:
 - `feature/data-loader`: Member B，数据处理、验证和输出。
 
 开发完成后通过 Pull Request 将功能分支合并到 `main`。
-
----
-
-## 14. Final Deliverables
-
-最终提交按照课程要求整理：
-
-- C++17 源代码；
-- 程序运行说明；
-- 六组数据对应的 `schedule.csv`；
-- Word 项目报告；
-- 成员贡献说明。
-
-最终文件夹命名：
-
-```text
-姓名1_姓名2_大作业/
-```
-
-压缩包命名：
-
-```text
-姓名1_姓名2_大作业.zip
-```
 
 ---
 
