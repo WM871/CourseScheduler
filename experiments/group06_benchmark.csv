@@ -1,0 +1,4 @@
+mode,solved,dfs_calls,candidate_checks,assignments,backtracks,forward_prunes,mean_time_ms
+Baseline,1,21,89,20,0,0,0.02393
+MRV,1,21,3395,20,0,0,0.107235
+MRV_FC,1,21,3979,20,0,0,0.15706
