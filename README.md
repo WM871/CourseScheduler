@@ -170,7 +170,8 @@ CourseScheduler/
 │   ├── 03_algorithm_design.md
 │   ├── 04_test_plan_and_roles.md
 │   ├── mathematical_model.md
-│   └── test_record_member_b.md
+│   ├── test_record_member_b.md
+│   └── CourseScheduler_成员B验收报告草稿.docx
 │
 ├── output/
 │   ├── group01/schedule.csv
@@ -197,6 +198,7 @@ CourseScheduler/
 ├── tests/
 │   ├── test_domains.cpp
 │   ├── test_member_b.cpp
+│   ├── test_submission_outputs.cpp
 │   ├── test_solver.cpp
 │   ├── test_solver_optimized.cpp
 │   └── benchmark_solver.cpp
@@ -354,6 +356,19 @@ NO SOLUTION
 
 程序运行统计通过标准错误流输出，不写入 `schedule.csv`。
 
+Windows 下命令行入口会从宽字符命令行读取参数，输入目录、输出目录和文件名均可包含中文或空格。
+
+### Exit Codes
+
+| Code | Meaning |
+|---:|---|
+| `0` | 正常完成并写出有解课表或无解结果 |
+| `1` | 命令行参数数量错误 |
+| `2` | 输入文件或数据格式错误 |
+| `3` | 内部独立验证失败（正常发布版本不应出现） |
+| `4` | 输出目录或输出文件写入失败 |
+| `5` | 未预期的文件系统或运行时异常 |
+
 ---
 
 ## 9. Testing
@@ -458,6 +473,21 @@ g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Isrc `
 
 记录 DFS 调用次数、候选检查次数、尝试安排次数、回溯次数、前向剪枝次数及平均求解时间。
 
+### 9.6 Submission Output Acceptance Tests
+
+依次运行六组数据并生成 `output/group01/schedule.csv` 至 `output/group06/schedule.csv` 后，可编译并运行提交结果验收测试：
+
+```powershell
+g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Isrc `
+  tests/test_submission_outputs.cpp src/csv_reader.cpp `
+  src/data_loader.cpp src/validator.cpp `
+  -o submission_output_test.exe
+
+.\submission_output_test.exe .
+```
+
+该测试独立检查六份已提交课表的表头、列数、统一换行、空字段、`course_id` 排序、任务完整性以及 H1-H7 硬约束，不调用 Solver。
+
 ---
 
 ## 10. Verification Results
@@ -468,12 +498,16 @@ g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Isrc `
 |---|---|
 | 完整主程序编译 | PASS |
 | Member B 模块测试 | 291 checks, 0 failures |
+| 六组已提交课表验收测试 | 462 checks, 0 failures |
 | Candidate Domain Tests | PASS |
 | Basic Solver Tests | 6 test groups passed |
 | Optimized Solver Tests | 5 test groups passed |
 | Benchmark Compilation | PASS |
 | 六组真实数据求解 | 6/6 solved |
 | 独立 Validator | 六组生成结果均通过 |
+| 重新运行与已提交课表比较 | 6/6 内容一致 |
+| 合法输入无解输出 | 严格为单行 `NO SOLUTION` |
+| Windows 中文输入/输出路径 | PASS |
 
 六组真实数据的规模：
 
@@ -491,6 +525,8 @@ g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Isrc `
 详细的成员 B 测试记录见：
 
 `docs/test_record_member_b.md`
+
+测试计数说明：`291` 是 `tests/test_member_b.cpp` 内部的 `checkCount`；`462` 是单独的已提交课表验收测试计数。求解器测试按 PASS 测试组报告，两者口径不同。Git 历史中不存在“511 项”的成员 B 测试版本，也没有第二份待同步的成员 B 测试文件。
 
 ---
 
@@ -525,6 +561,8 @@ g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Isrc `
 - Output Writer；
 - 数据模块测试；
 - 输出格式验证；
+- 六组提交课表的独立复核；
+- Windows 中文命令行路径修复与回归；
 - 报告中数据处理、验证与输出模块相关章节。
 
 双方共同完成：

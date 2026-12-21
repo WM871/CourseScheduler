@@ -9,11 +9,65 @@
 #include <filesystem>
 #include <iostream>
 #include <string>
+#include <vector>
 
+#ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#include <windows.h>
+#include <shellapi.h>
+#ifdef _MSC_VER
+#pragma comment(lib, "shell32.lib")
+#endif
+#endif
+
+namespace {
+
+// Windows 下窄字符 argv 不能可靠表示中文等 Unicode 路径。
+// 通过宽字符命令行重新解析参数，确保输入目录和输出文件路径可用。
+std::vector<std::filesystem::path> getCommandLineArguments(
+    int argc,
+    char* argv[]
+) {
+#ifdef _WIN32
+    int wideArgc = 0;
+    LPWSTR* wideArgv = CommandLineToArgvW(
+        GetCommandLineW(),
+        &wideArgc
+    );
+
+    if (wideArgv != nullptr) {
+        std::vector<std::filesystem::path> arguments;
+        arguments.reserve(static_cast<std::size_t>(wideArgc));
+
+        for (int i = 0; i < wideArgc; ++i) {
+            arguments.emplace_back(wideArgv[i]);
+        }
+
+        LocalFree(wideArgv);
+        return arguments;
+    }
+#endif
+
+    std::vector<std::filesystem::path> arguments;
+    for (int i = 0; i < argc; ++i) {
+        arguments.emplace_back(argv[i]);
+    }
+    return arguments;
+}
+
+} // namespace
 
 int main(int argc, char* argv[]) {
+    const std::vector<std::filesystem::path> arguments =
+        getCommandLineArguments(argc, argv);
+
     //检查命令行参数
-    if (argc != 3) {
+    if (arguments.size() != 3) {
         std::cerr << "Usage: scheduler <input_dir> <output_file>\n";
 
         return 1;
@@ -21,8 +75,8 @@ int main(int argc, char* argv[]) {
 
     try {
         //获取输入目录与输出文件路径
-        const std::filesystem::path inputDir = argv[1];
-        const std::filesystem::path outputPath = argv[2];
+        const std::filesystem::path inputDir = arguments[1];
+        const std::filesystem::path outputPath = arguments[2];
 
         DataSet data;
         Schedule result;
