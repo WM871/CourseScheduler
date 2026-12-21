@@ -113,7 +113,7 @@ Member B checks: 291, failed test groups: 0
 |---|---|
 | 主程序 `scheduler.exe` 编译 | 通过，无警告 |
 | `tests/test_member_b.cpp` | 291 checks，0 failed |
-| `tests/test_submission_outputs.cpp` | 610 checks，0 failed |
+| `tests/test_submission_outputs.cpp` | 462 checks，0 failed |
 | `tests/test_domains.cpp` | PASS |
 | `tests/test_solver.cpp` | 6 个测试组全部通过 |
 | `tests/test_solver_optimized.cpp` | 5 个测试组全部通过 |
@@ -169,7 +169,7 @@ Fatal error: filesystem error: Cannot convert character sequence: Illegal byte s
 ## 7. 测试计数与版本说明
 
 - `291` 是 `tests/test_member_b.cpp` 自己维护的 `checkCount`，统计 8 个模块测试组中的显式检查。
-- `610` 是最终新增的提交结果验收测试计数，按每组多行格式和约束检查累加，和 291 是不同测试入口，不能直接相加后当作同一套计数。
+- `462` 是最终新增的提交结果验收测试计数，按每组格式、排序和约束检查累加；换行校验对每个文件固定计为一项，因此 LF 和 CRLF 合法检出得到相同计数。它和 291 是不同测试入口，不能直接相加后当作同一套计数。
 - 求解器测试使用 `assert` 并打印 PASS 测试组或 `All ... tests passed`，不以 `checks` 汇总。
 - 经检查，Git 提交历史、README、docs 和 tests 中均不存在“511 项测试”的成员 B 版本；`tests/test_member_b.cpp` 自首次提交 `6cf533f` 起只有当前这一份，首次运行结果就是 291。因此没有遗漏的 511 项测试文件需要同步。
 

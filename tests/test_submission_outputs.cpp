@@ -39,19 +39,17 @@ std::string readAll(const fs::path& path) {
 Schedule parseStrictSchedule(const std::string& content) {
     const std::string header = "course_id,slot_id,room_id\n";
     std::string normalized = content;
+    bool validLineEndings = true;
 
     if (normalized.find("\r\n") != std::string::npos) {
         for (std::size_t i = 0; i < normalized.size(); ++i) {
-            if (normalized[i] == '\r') {
-                expect(
-                    i + 1 < normalized.size() && normalized[i + 1] == '\n',
-                    "output contains a lone CR character"
-                );
-            } else if (normalized[i] == '\n') {
-                expect(
-                    i > 0 && normalized[i - 1] == '\r',
-                    "output mixes LF and CRLF line endings"
-                );
+            if (normalized[i] == '\r' &&
+                (i + 1 >= normalized.size() ||
+                 normalized[i + 1] != '\n')) {
+                validLineEndings = false;
+            } else if (normalized[i] == '\n' &&
+                       (i == 0 || normalized[i - 1] != '\r')) {
+                validLineEndings = false;
             }
         }
         normalized.erase(
@@ -59,12 +57,14 @@ Schedule parseStrictSchedule(const std::string& content) {
             normalized.end()
         );
     } else {
-        expect(
-            normalized.find('\r') == std::string::npos,
-            "output contains a lone CR character"
-        );
+        validLineEndings =
+            normalized.find('\r') == std::string::npos;
     }
 
+    expect(
+        validLineEndings,
+        "output must use consistent LF or CRLF without lone CR"
+    );
     expect(
         normalized.rfind(header, 0) == 0,
         "output must start with the exact header line"

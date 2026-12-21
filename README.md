@@ -498,7 +498,7 @@ g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Isrc `
 |---|---|
 | 完整主程序编译 | PASS |
 | Member B 模块测试 | 291 checks, 0 failures |
-| 六组已提交课表验收测试 | 610 checks, 0 failures |
+| 六组已提交课表验收测试 | 462 checks, 0 failures |
 | Candidate Domain Tests | PASS |
 | Basic Solver Tests | 6 test groups passed |
 | Optimized Solver Tests | 5 test groups passed |
@@ -526,7 +526,7 @@ g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Isrc `
 
 `docs/test_record_member_b.md`
 
-测试计数说明：`291` 是 `tests/test_member_b.cpp` 内部的 `checkCount`；`610` 是单独的已提交课表验收测试计数。求解器测试按 PASS 测试组报告，两者口径不同。Git 历史中不存在“511 项”的成员 B 测试版本，也没有第二份待同步的成员 B 测试文件。
+测试计数说明：`291` 是 `tests/test_member_b.cpp` 内部的 `checkCount`；`462` 是单独的已提交课表验收测试计数。求解器测试按 PASS 测试组报告，两者口径不同。Git 历史中不存在“511 项”的成员 B 测试版本，也没有第二份待同步的成员 B 测试文件。
 
 ---
 
